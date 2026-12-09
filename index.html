@@ -209,6 +209,10 @@ body[data-page="history"] a[href="#home"],body[data-page="leaderboard"] a[href="
 @keyframes qNext{from{opacity:0;transform:translateX(30px)}}
 @keyframes qPrev{from{opacity:0;transform:translateX(-30px)}}
 .modal.show .glass{animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+
+.question-image-container{text-align:center;margin:18px 0}
+#questionImage{max-width:100%;max-height:260px;border-radius:16px;display:none;margin:auto;object-fit:contain}
+
 </style>
 </head>
 <body data-page="splash">
@@ -255,10 +259,10 @@ body[data-page="history"] a[href="#home"],body[data-page="leaderboard"] a[href="
 <section class="page" id="home">
   <div class="hero" style="min-height:0">
     <div>
-      <span class="chip"><i></i>Belajar jaringan komputer jadi seru dan menyenangkan</span>
+      <span class="chip"><i></i>Belajar jaringan jadi seru</span>
       <h2>Halo, <em id="pName">Pemain</em> 👋<button type="button" class="btn sm" id="renBtn">✏️ Ganti Nama</button></h2>
       <p>Selamat datang kembali! Siap mengalahkan skor terbaikmu?</p>
-      <div class="cta"> 
+      <div class="cta">
         <a href="#quiz" class="btn p lg"><svg class="i"><use href="#zap"/></svg>Mulai Quiz</a>
         <a href="#leaderboard" class="btn lg"><svg class="i"><use href="#award"/></svg>Leaderboard</a>
         <a href="#petunjuk" class="btn lg"><svg class="i"><use href="#book"/></svg>Petunjuk</a>
@@ -352,6 +356,7 @@ body[data-page="history"] a[href="#home"],body[data-page="leaderboard"] a[href="
     <div class="glass q">
       <span class="tag"><svg class="i"><use href="#globe"/></svg>Kategori Jaringan</span>
       <h2 id="qText">Memuat soal…</h2>
+      <div class="question-image-container"><img id="questionImage" src="" alt="Question"></div>
       <div class="opts">
         <button type="button" class="opt" data-i="0"><b>A</b><span class="t"></span><svg class="i ck"><use href="#check"/></svg></button>
         <button type="button" class="opt" data-i="1"><b>B</b><span class="t"></span><svg class="i ck"><use href="#check"/></svg></button>
@@ -672,7 +677,7 @@ body[data-page="history"] a[href="#home"],body[data-page="leaderboard"] a[href="
 
   // Data soal berasal dari questions.js (window.QUESTIONS)
   var Q = (window.QUESTIONS || []).map(function (x) {
-    return { q: x.question, o: x.options, a: x.correct, e: x.explanation };
+    return { q: x.question, o: x.options, a: x.correct, e: x.explanation, img: x.image };
   });
   var N = Q.length;
   if (!N) { document.getElementById('qText').textContent = 'Data soal tidak ditemukan.'; return; }
@@ -694,6 +699,8 @@ body[data-page="history"] a[href="#home"],body[data-page="leaderboard"] a[href="
     $('qPct').textContent = pct + '%';
     $('qBar').style.width = pct + '%';
     $('qText').textContent = q.q;
+    var qi=$('questionImage');
+    if(q.img){qi.src=q.img;qi.style.display='block';}else{qi.style.display='none';}
     var a = ans[cur], locked = a !== null;
     opts.forEach(function (b, i) {
       b.querySelector('.t').textContent = q.o[i];
